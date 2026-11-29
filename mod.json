@@ -1,0 +1,39 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"version": "v1.0.0",
+	"id": "yourname.tgprogress",
+	"name": "TG Progress",
+	"developer": "yourname",
+	"description": "Sends a new best % to a Telegram channel.",
+	"settings": {
+		"bot-token": {
+			"type": "string",
+			"name": "Bot token",
+			"description": "Token from @BotFather",
+			"default": ""
+		},
+		"chat-id": {
+			"type": "string",
+			"name": "Chat ID",
+			"description": "@channelname or numeric id (-100...)",
+			"default": ""
+		},
+		"template": {
+			"type": "string",
+			"name": "Message template",
+			"description": "Placeholders: {player} {percent} {level}",
+			"default": "{player} postavil {percent}% na {level}"
+		},
+		"min-percent": {
+			"type": "int",
+			"name": "Min percent",
+			"description": "Do not send anything below this percent",
+			"default": 10,
+			"min": 0,
+			"max": 100
+		}
+	}
+} 
