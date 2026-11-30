@@ -27,6 +27,8 @@ static std::string replaceAll(std::string s, std::string const& from, std::strin
 static void sendToTelegram(std::string const& text) {
 	auto token = Mod::get()->getSettingValue<std::string>("bot-token");
 	auto chat = Mod::get()->getSettingValue<std::string>("chat-id");
+	token.erase(std::remove_if(token.begin(), token.end(),
+		[](unsigned char c) { return std::isspace(c); }), token.end()); 
 	if (token.empty() || chat.empty()) {
 		log::warn("TG Progress: bot token or chat id is empty");
 		return;
