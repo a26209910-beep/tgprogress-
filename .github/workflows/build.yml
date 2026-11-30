@@ -9,7 +9,7 @@ jobs:
         id: build
         with:
           target: Android64
-          sdk: latest
+          sdk: v6.0.0 
       - uses: actions/upload-artifact@v4
         with:
           name: tgprogress
