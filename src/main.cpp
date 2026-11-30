@@ -5,7 +5,8 @@
 #include <matjson.hpp>
 #include <unordered_map>
 #include <string>
-
+#include <algorithm>
+#include <cctype> 
 using namespace geode::prelude;
 
 // Global holder so the request is not cancelled when PlayLayer is destroyed
