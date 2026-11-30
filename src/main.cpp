@@ -48,14 +48,14 @@ static ByteVector takeScreenshot() {
 
 	auto path = Mod::get()->getSaveDir() / "death.jpg";
 	if (img->saveToFile(path.string().c_str(), true)) {
-		std::ifstream f(path, std::ios::binary);
+       std::ifstream f(path.string(), std::ios::binary); 
 		out.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
 	}
 	img->release();
 	return out;
 }
 
-// photo may be empty -> then a plain text message is sent
+// photo may be empty -> then aplain text message is sent
 static void sendToTelegram(std::string const& text, ByteVector const& photo) {
 	auto token = Mod::get()->getSettingValue<std::string>("bot-token");
 	auto chat = Mod::get()->getSettingValue<std::string>("chat-id");
