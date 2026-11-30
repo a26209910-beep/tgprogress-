@@ -34,6 +34,12 @@
 			"default": 10,
 			"min": 0,
 			"max": 100
+		},
+		"send-screenshot": {
+			"type": "bool",
+			"name": "Send screenshot",
+			"description": "Attach a screenshot of the death moment",
+			"default": true
 		}
 	}
 } 
