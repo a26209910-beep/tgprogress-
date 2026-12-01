@@ -48,14 +48,14 @@ static ByteVector takeScreenshot() {
 
 	auto path = Mod::get()->getSaveDir() / "death.jpg";
 	if (img->saveToFile(path.string().c_str(), true)) {
-       std::ifstream f(path.string(), std::ios::binary); 
+		std::ifstream f(path.string(), std::ios::binary);
 		out.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
 	}
 	img->release();
 	return out;
 }
 
-// photo may be empty -> then aplain text message is sent
+// photo may be empty -> then a plain text message is sent
 static void sendToTelegram(std::string const& text, ByteVector const& photo) {
 	auto token = Mod::get()->getSettingValue<std::string>("bot-token");
 	auto chat = Mod::get()->getSettingValue<std::string>("chat-id");
@@ -96,6 +96,16 @@ static void sendToTelegram(std::string const& text, ByteVector const& photo) {
 }
 
 class $modify(TgPlayLayer, PlayLayer) {
+	struct Fields {
+		float startPercent = 0.f;
+	};
+
+	// Remember where this attempt started (0% or the startpos percent)
+	void resetLevel() {
+		PlayLayer::resetLevel();
+		m_fields->startPercent = this->getCurrentPercent();
+	}
+
 	void destroyPlayer(PlayerObject* player, GameObject* obj) {
 		// check BEFORE the original, because it sets m_isDead
 		bool firstDeath = player == m_player1 && !m_player1->m_isDead;
@@ -119,6 +129,9 @@ class $modify(TgPlayLayer, PlayLayer) {
 
 		auto text = Mod::get()->getSettingValue<std::string>("template");
 		text = replaceAll(text, "{player}", player_name);
+		int startPercent = static_cast<int>(m_fields->startPercent);
+		if (startPercent > percent) startPercent = percent;
+		text = replaceAll(text, "{start}", std::to_string(startPercent));
 		text = replaceAll(text, "{percent}", std::to_string(percent));
 		text = replaceAll(text, "{level}", level);
 
