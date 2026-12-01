@@ -24,8 +24,8 @@
 		"template": {
 			"type": "string",
 			"name": "Message template",
-			"description": "Placeholders: {player} {percent} {level}",
-			"default": "{player} postavil {percent}% na {level}"
+			"description": "Placeholders: {player} {start} {percent} {level}",
+			"default": "{player} postavil {start}-{percent}% na {level}"
 		},
 		"min-percent": {
 			"type": "int",
